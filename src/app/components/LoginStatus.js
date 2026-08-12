@@ -1,0 +1,50 @@
+"use client";
+import { createClient } from "@/utils/supabase/client";
+import { useState, useEffect } from "react";
+import { useRouter } from 'next/navigation'
+import Link  from "next/link";
+
+export default function LoginStatus(){
+    const supabase = createClient();
+  const [user, setUser] = useState(null);
+  const router = useRouter();
+useEffect(() => {
+    (async () => {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      setUser(user);
+    })();
+  }, []);
+
+const handleLogout = async () => {
+    await supabase.auth.signOut();
+    setUser(null);
+    router.push("/");
+    router.refresh();
+    };
+
+
+    
+  return (
+    <>
+    {user ? (
+    
+    <li>
+     <button className="btn btn-primary" onClick={handleLogout}>
+        로그아웃
+     </button>
+    </li>
+    ) : (
+        <>
+        <li>
+            <Link href="/login">로그인</Link>
+        </li>
+         <li>
+            <Link href="/register">회원가입</Link>
+        </li>
+        </>
+       )}
+     </>
+    );
+   }
