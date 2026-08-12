@@ -7,6 +7,7 @@ const { data, error } = await supabase
     .from("portfolio")
     .select('id'
     );
+    if (!data) return [];
       return data.map((row) => ({
     id: String(row.id),
   }))
