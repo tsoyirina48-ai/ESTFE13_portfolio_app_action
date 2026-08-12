@@ -5,8 +5,8 @@ import { createClient } from "@/utils/supabase/client";
 
 
 export default async function Portfolio({ params }) {
-  const params = await params;
-  const page = Number(params.page ?? 1);
+  const pages = await params;
+  const page = Number(pages.page ?? 1);
 
 
 
